@@ -53,3 +53,30 @@ rsconnect/
 src/*.o
 src/*.so
 src/*.dll
+
+# ---- Project-specific ----
+
+# Manuscript drafts and Word lock files
+*.docx
+~$*
+
+# Data: teacher, school and ACLED data cannot be shared.
+# Only the raion (adm2) boundaries are uploaded.
+data/*
+!data/ukr_admin_boundaries_2025/
+data/ukr_admin_boundaries_2025/*
+!data/ukr_admin_boundaries_2025/ukr_admin2.*
+
+# Data files anywhere else in the repository
+*.sav
+*.xlsx
+*.rds
+*.csv
+*.zip
+
+# Outputs: only the figures and tables of the paper are uploaded
+outputs/private/
+!outputs/tables/*.csv
+
+# Exploratory and earlier scripts
+scripts/private/
