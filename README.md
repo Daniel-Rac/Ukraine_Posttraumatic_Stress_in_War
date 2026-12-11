@@ -15,7 +15,7 @@ The teacher survey, the school locations and the ACLED data cannot be shared, so
 
 ## Scripts
 
-Run the scripts in order from the project root. Each one starts has a short description of inputs and outputs.
+Run the scripts in order from the project root. Each one has a short description of inputs and outputs.
 
 | Script | What it does |
 |---|---|

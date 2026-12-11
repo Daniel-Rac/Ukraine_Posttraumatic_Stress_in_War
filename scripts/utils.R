@@ -656,16 +656,18 @@ moderator_contrast <- function(fit, by, moderator, values = c(-1, 1)) {
 
 # Parametric coefficients (estimate, SE, 95% CI, p) and smooth-term tests
 # (edf, F, p) of a GAM, plus N, adjusted R-squared and deviance explained.
+# CIs use the t distribution with the residual df, as summary.gam does for p.
 tidy_gam <- function(fit) {
   fit_summary <- summary(fit)
+  t_crit <- qt(0.975, df = fit_summary$residual.df)
 
   parametric <- as_tibble(fit_summary$p.table, rownames = "term") %>%
     transmute(
       term,
       estimate = Estimate,
       se = `Std. Error`,
-      lower = estimate - 1.96 * se,
-      upper = estimate + 1.96 * se,
+      lower = estimate - t_crit * se,
+      upper = estimate + t_crit * se,
       p = `Pr(>|t|)`
     )
 
